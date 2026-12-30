@@ -183,141 +183,159 @@
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
   
-    /* Rifinitura editoriale della Terza età: solo presentazione visiva. */
-    .section{padding:53px 0}
-    .section.soft{background:linear-gradient(180deg,#f3f6f1 0%,#f8faf6 100%)}
-    h1{font-size:clamp(2.25rem,3.9vw,3.75rem);line-height:1.105;letter-spacing:-.036em;text-wrap:balance}
+
+    /* Terza età — identità visiva, fotografia ambientale e gerarchia dei contenuti. */
+    .section{padding:57px 0}
+    .section.soft{background:linear-gradient(180deg,#f3f6f1,#f8fbf8)}
+    h1{font-size:clamp(2.2rem,3.8vw,3.7rem);line-height:1.115;letter-spacing:-.036em;text-wrap:balance}
     h1 span{display:inline}
-    h2{font-size:clamp(1.8rem,2.75vw,2.62rem);line-height:1.16;letter-spacing:-.027em;text-wrap:balance}
-    h3{line-height:1.25;letter-spacing:-.012em}
-    .intro{margin-bottom:27px}
-    .intro.center{margin-bottom:31px}
-    .intro p{margin-top:12px}
-    .eyebrow{margin-bottom:13px}
+    h2{font-size:clamp(1.8rem,2.7vw,2.6rem);line-height:1.17;letter-spacing:-.027em;text-wrap:balance}
+    h3{line-height:1.24;letter-spacing:-.012em}
+    .intro{margin-bottom:29px}
+    .intro.center{margin-bottom:33px}
+    .intro p{margin-top:13px}
+    .eyebrow{margin-bottom:14px}
+
+    /* Il testo rimane nella metà chiara; la foto occupa tutta la fascia destra. */
     .hero{
-      background:
-        radial-gradient(ellipse at 84% 38%,rgba(101,147,120,.18) 0%,transparent 55%),
-        radial-gradient(ellipse at 22% 96%,rgba(219,201,163,.25) 0%,transparent 65%),
-        linear-gradient(118deg,#fcfaf5 5%,#f4f0e7 56%,#edf4ed 100%);
+      isolation:isolate;
+      background:radial-gradient(ellipse at 14% 92%,rgba(221,205,172,.26),transparent 58%),
+                 linear-gradient(110deg,#fdfbf7 0%,#f6f2e7 44%,#e8eee1 100%);
     }
-    .hero-wrap{padding-top:46px;padding-bottom:58px;gap:40px}
+    .hero-wrap{
+      position:static;min-height:clamp(410px,33.333vw,690px);
+      grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;
+      padding-top:42px;padding-bottom:58px;
+    }
+    .hero-copy{grid-column:1;align-self:center;z-index:2}
     .hero-copy p{margin:19px 0 23px}
-    .hero-media{margin-right:-15px}
-    .hero-media::before{inset:10% 3% 6%;border-radius:46%;background:rgba(117,157,127,.13);filter:blur(35px)}
+    .hero-media{
+      position:absolute;inset:0 0 0 50%;z-index:0;
+      display:grid;place-items:center;overflow:hidden;
+      width:auto;max-width:none;min-width:0;margin:0;
+      background:#e2e8da;
+    }
+    /* Riempimento scenografico: la copia sfocata estende la scena; la foto intera in primo piano non viene ritagliata. */
+    .hero-media::before{
+      content:"";display:block;position:absolute;inset:-20px;
+      z-index:0;border-radius:0;
+      background:url('hero-terza-eta-aniec.png') center/cover no-repeat;
+      filter:blur(20px) saturate(.87);opacity:.88;
+    }
     .hero-media img{
-      border:0;border-radius:0;box-shadow:none;width:108%;max-width:none;aspect-ratio:3/2;
-      object-fit:cover;object-position:center;
-      -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 87%,transparent 100%);
-      -webkit-mask-composite:source-in;
-      mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 87%,transparent 100%);
-      mask-composite:intersect;
+      position:absolute;inset:0;display:block;width:100%;height:100%;
+      max-width:none;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;
+      border:none;border-radius:0;box-shadow:none;
+      -webkit-mask-image:none;mask-image:none;
+      filter:blur(.8px) saturate(.94);
+    }
+    .hero-media::after{
+      content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+      background:linear-gradient(90deg,rgba(246,242,231,.73) 0%,rgba(246,242,231,.15) 4%,transparent 10%);
     }
     .service-nav-wrap{margin-top:-17px}
-    .service-nav{border-radius:18px;box-shadow:0 12px 30px rgba(0,51,102,.07)}
-    .service-nav a{padding:16px 15px}
+    .service-nav{border:0;border-radius:20px;box-shadow:0 12px 30px rgba(0,51,102,.08)}
+    .service-nav a{padding:17px 15px;border-right-color:rgba(0,51,102,.07)}
     .service-nav a strong{font-size:16px}
-    .manifesto{gap:32px}
-    .manifesto h2{margin-bottom:14px}
+
+    /* La profondità è data dalle superfici, non da file di separatori. */
+    .manifesto{gap:34px}
+    .manifesto h2{margin-bottom:15px}
     .manifesto p{margin-top:12px}
-    .manifesto-note{padding:30px 34px;border-radius:12px 38px 12px 12px;box-shadow:none}
-    .manifesto-note h3{font-size:clamp(1.46rem,1.9vw,1.9rem);margin-bottom:12px}
-
-    /* Sei aree in un'unica griglia editoriale, non sei cornici. */
-    .service-grid{gap:0;align-items:stretch;border-block:1px solid rgba(0,51,102,.15);background:rgba(255,255,255,.28)}
+    .manifesto-note{padding:31px 34px;border-radius:24px;box-shadow:0 13px 36px rgba(23,59,57,.10)}
+    .manifesto-note h3{font-size:clamp(1.48rem,1.9vw,1.95rem);margin-bottom:12px}
+    .service-grid{gap:17px;align-items:stretch}
     .service-card{
-      padding:24px 24px 19px;background:transparent;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
-      border-radius:0;box-shadow:none;display:flex;flex-direction:column;
+      padding:25px 24px 20px;display:flex;flex-direction:column;
+      background:linear-gradient(150deg,#fff 3%,#f9fbf8 100%);
+      border:1px solid rgba(255,255,255,.92);border-radius:20px;
+      box-shadow:0 9px 26px rgba(30,67,53,.075);
     }
-    .service-card:nth-child(3n){border-right:0}
-    .service-card:nth-last-child(-n+3){border-bottom:0}
-    .service-card::before{width:30px;height:3px;margin-bottom:15px}
-    .service-card:nth-child(even)::before{background:#a78a58}
-    .service-card h3{font-size:1.22rem;margin-bottom:11px;text-wrap:balance}
-    .service-card>p{margin-bottom:17px}
-    .service-card details{margin-top:auto;border-color:rgba(0,51,102,.10);padding-top:11px}
-    .service-card summary{min-height:32px}
+    .service-card::before{display:none}
+    .service-card h3{font-size:1.24rem;margin-bottom:12px;text-wrap:balance}
+    .service-card>p{margin-bottom:19px}
+    .service-card details{margin-top:auto;border:0;padding-top:0}
+    .service-card summary{min-height:34px;color:#22674d}
+    .service-card:has(details[open]){background:linear-gradient(140deg,#fff,#edf5ed);box-shadow:0 13px 28px rgba(26,80,54,.11)}
+    .service-card details[open] summary{margin-bottom:10px}
 
-    /* La fascia di prevenzione è calda, con un percorso a punti. */
-    .safety-section{background:radial-gradient(ellipse at 18% 0%,rgba(220,192,139,.24),transparent 65%),linear-gradient(120deg,#f5eddf,#fcfaf4 82%)}
+    .safety-section{border:none;background:radial-gradient(ellipse at 17% 15%,rgba(219,192,145,.24),transparent 66%),linear-gradient(122deg,#f4edde,#fbf8f0)}
     .safety-wrap{gap:36px}
     .safety-wrap p{margin-top:12px}
-    .safety-tips{gap:0;border-left:1px solid rgba(74,119,104,.32)}
-    .safety-tip{background:transparent;border:0;border-bottom:1px solid rgba(74,119,104,.19);border-radius:0;padding:16px 0 16px 24px;gap:12px}
-    .safety-tip:first-child{padding-top:4px}
-    .safety-tip:last-child{border-bottom:0;padding-bottom:4px}
-    .safety-tip::before{background:var(--sage);box-shadow:0 0 0 4px rgba(74,119,104,.12)}
+    .safety-tips{gap:8px;padding:17px 22px;background:rgba(255,255,255,.64);border-radius:22px;box-shadow:0 12px 32px rgba(63,77,51,.06)}
+    .safety-tip{background:transparent;border:0;border-radius:0;padding:13px 7px;gap:12px}
+    .safety-tip::before{background:#678d76;box-shadow:0 0 0 4px rgba(103,141,118,.13)}
     .safety-tip p{margin:0}
     .family-wrap{gap:32px}
-    .family-panel{border:0;border-left:3px solid #729884;border-radius:0 22px 22px 0;background:linear-gradient(120deg,#edf5ee,#fafbf8);box-shadow:none;padding:26px 28px}
-
-    /* Metodo ordinato, rete territoriale come fascia compatta. */
-    .steps{gap:20px}
-    .step{border-top:2px solid #87a698;background:transparent;padding:19px 7px 12px;border-radius:0}
-    .step span{font-size:25px}
-    .step h3{margin:11px 0 8px}
-    .checklist{margin-top:23px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:22px 0 0}
-    .network{border-radius:20px;box-shadow:0 15px 34px rgba(23,59,57,.10);padding:33px 36px}
-    .network .intro{margin-bottom:22px}
-    .network-grid{gap:0}
-    .network-card{border:0;border-left:1px solid rgba(255,255,255,.23);border-radius:0;padding:12px 18px;background:transparent}
-    .network-card:first-child{border-left:0;padding-left:0}
+    .family-panel{border:0;border-radius:22px;background:linear-gradient(135deg,#eaf3ea,#f7f8ef);box-shadow:0 11px 26px rgba(35,79,51,.07);padding:27px 28px}
+    .steps{gap:16px}
+    .step{border:0;border-radius:17px;background:rgba(255,255,255,.75);padding:21px 20px;box-shadow:0 7px 20px rgba(35,79,51,.035)}
+    .step span{font-size:26px;color:#678e79}
+    .step h3{margin:12px 0 8px}
+    .checklist{margin-top:22px;padding:24px 26px;border:0;border-radius:18px;background:rgba(245,239,224,.78)}
+    .network{border-radius:23px;padding:34px 36px;box-shadow:0 14px 36px rgba(23,59,57,.12)}
+    .network .intro{margin-bottom:24px}
+    .network-grid{gap:13px}
+    .network-card{border:0;border-radius:17px;padding:20px 17px;background:rgba(255,255,255,.115)}
     .network-card h3{font-size:18px;margin-bottom:8px}
-    .network-note{margin-top:21px}
+    .network-note{margin-top:19px}
 
-    /* Le domande e i contatti mantengono l'interazione ma diventano più leggeri. */
-    .faq{border-top:1px solid var(--line)}
-    .faq details{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;margin:0;padding:15px 5px}
+    .faq details{border:0;border-radius:14px;padding:16px 21px;box-shadow:0 6px 16px rgba(35,79,51,.05);margin-bottom:10px;background:rgba(255,255,255,.94)}
+    .faq details[open]{background:#e9f2ea}
     .faq summary{font-size:17.5px}
     .faq p{margin-top:9px}
-    .contact-box{gap:28px;padding:31px 36px;border-radius:20px;box-shadow:none;background:linear-gradient(120deg,#f4f8f2,#eaf3ed)}
+    .contact-box{gap:30px;padding:33px 36px;border:0;border-radius:23px;background:linear-gradient(120deg,#f3f8f1,#e8f2e9);box-shadow:0 11px 30px rgba(35,79,51,.075)}
     .contact-box p{margin:13px 0}
-    .contact-links{gap:0;background:rgba(255,255,255,.55);border-block:1px solid rgba(74,119,104,.19)}
-    .contact-links a{border:0;border-bottom:1px solid rgba(74,119,104,.19);border-radius:0;box-shadow:none;padding:15px 18px;background:transparent}
-    .contact-links a:last-child{border-bottom:0}
+    .contact-links{gap:10px}
+    .contact-links a{border:0;border-radius:14px;background:rgba(255,255,255,.88);padding:16px 20px;box-shadow:0 5px 16px rgba(35,79,51,.04)}
     .contact-links a:hover{background:#fff;text-decoration:underline;text-underline-offset:3px}
 
     @media(max-width:1100px){
-      .hero-wrap{gap:26px}
-      .hero-media{margin-right:-8px}
-      .network-card:nth-child(odd){border-left:0;padding-left:0}
-      .network-card:nth-child(n+3){border-top:1px solid rgba(255,255,255,.23);margin-top:6px;padding-top:16px}
+      .hero-wrap{gap:30px}
+      .service-card{padding:23px 20px 18px}
+    }
+    @media(max-width:1050px){
+      /* Su tablet e telefono la foto scende sotto il testo per non coprirlo. */
+      .hero-wrap{
+        display:grid;grid-template-columns:1fr;min-height:0;
+        gap:18px;padding-top:35px;padding-bottom:30px;
+      }
+      .hero-copy{grid-column:1;max-width:760px}
+      .hero-media{
+        position:relative;inset:auto;grid-column:1;
+        aspect-ratio:3/2;width:100%;max-width:760px;height:auto;
+        justify-self:center;margin:0;background:#e2e8da;
+        border-radius:17px;
+      }
+      .hero-media::after{background:linear-gradient(180deg,rgba(246,242,231,.07),transparent 14%)}
+      .hero-media img{width:100%;height:100%;object-fit:contain;border-radius:0;filter:blur(.6px) saturate(.94)}
     }
     @media(max-width:850px){
-      .section{padding:44px 0}
-      .hero-wrap{gap:17px;padding-top:33px;padding-bottom:39px}
-      .hero-media{margin-right:0;max-width:670px;justify-self:center;width:100%}
-      .hero-media img{width:100%;aspect-ratio:3/2}
-      .manifesto,.safety-wrap,.family-wrap,.contact-box{gap:24px}
-      .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .service-card:nth-child(n){border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-      .service-card:nth-child(even){border-right:0}
-      .service-card:nth-last-child(-n+2){border-bottom:0}
-      .service-card{padding:22px 19px 18px}
+      .section{padding:46px 0}
+      .hero-wrap{padding-top:31px;padding-bottom:27px}
+      .manifesto,.safety-wrap,.family-wrap,.contact-box{gap:26px}
+      .service-card{padding:23px 21px 19px}
     }
     @media(max-width:560px){
-      h1{font-size:clamp(2rem,8.5vw,2.65rem);line-height:1.13}
-      h2{font-size:clamp(1.7rem,6.6vw,1.95rem)}
-      .section{padding:37px 0}
-      .hero-wrap{padding-top:28px;padding-bottom:33px}
-      .hero-media img{aspect-ratio:3/2}
+      .section{padding:39px 0}
+      h1{font-size:clamp(2rem,8.5vw,2.65rem);line-height:1.14}
+      h2{font-size:clamp(1.72rem,6.6vw,1.95rem)}
+      .hero-wrap{padding-top:27px;padding-bottom:28px;gap:17px}
       .hero-copy p{margin:16px 0 20px}
-      .intro{margin-bottom:23px}
-      .intro.center{margin-bottom:24px}
-      .service-nav a{padding:13px 8px}
+      .hero-media{width:calc(100% + 36px);max-width:none;border-radius:0}
+      .hero-media img{width:100%;height:100%}
+      .service-nav a{padding:14px 8px}
       .service-nav a strong{font-size:15px}
       .service-nav a span{font-size:13px}
-      .service-grid{grid-template-columns:1fr}
-      .service-card:nth-child(n){border-right:0;border-bottom:1px solid var(--line)}
-      .service-card:last-child{border-bottom:0}
-      .service-card{padding:21px 5px 16px}
-      .service-card h3{font-size:1.22rem}
-      .manifesto-note,.family-panel{padding:25px 20px}
-      .safety-tip{padding-left:17px}
-      .checklist{gap:18px}
-      .network,.contact-box{padding:25px 20px}
-      .network-card:nth-child(n){border-left:0;border-top:1px solid rgba(255,255,255,.23);margin-top:0;padding:15px 0}
-      .network-card:first-child{border-top:0;padding-top:0}
-      .network-card:last-child{padding-bottom:0}
+      .intro{margin-bottom:23px}
+      .intro.center{margin-bottom:25px}
+      .manifesto-note,.family-panel,.network,.contact-box,.checklist{padding:25px 20px}
+      .service-grid{gap:13px}
+      .service-card{padding:23px 20px 18px}
+      .safety-tips{padding:15px 16px}
+      .safety-tip{padding:13px 3px}
+      .steps{gap:12px}
+      .faq details{padding:15px 17px}
     }
   </style>
 </head>
@@ -401,32 +419,32 @@
           <article class="service-card">
             <h3>Diritti e agevolazioni</h3>
             <p>Comprendere le opportunità di sostegno e i canali a cui rivolgersi per informazioni, prestazioni e agevolazioni.</p>
-            <details><summary>Approfondisci</summary><ul><li>Informazioni sulle possibili misure di sostegno e sui requisiti da verificare.</li><li>Orientamento verso uffici pubblici, CAF e patronati.</li><li>Organizzazione dei quesiti prima di un appuntamento.</li></ul></details>
+            <details name="terza-eta-approfondimenti"><summary>Approfondisci</summary><ul><li>Informazioni sulle possibili misure di sostegno e sui requisiti da verificare.</li><li>Orientamento verso uffici pubblici, CAF e patronati.</li><li>Organizzazione dei quesiti prima di un appuntamento.</li></ul></details>
           </article>
           <article class="service-card">
             <h3>Pratiche e servizi socio-assistenziali</h3>
             <p>Individuare il servizio competente quando le procedure, le comunicazioni o l'accesso agli sportelli risultano complessi.</p>
-            <details><summary>Approfondisci</summary><ul><li>Prima lettura delle esigenze amministrative e organizzative.</li><li>Orientamento ai servizi sociali e sociosanitari territoriali.</li><li>Aiuto nel distinguere gli interlocutori e i passaggi da verificare.</li></ul></details>
+            <details name="terza-eta-approfondimenti"><summary>Approfondisci</summary><ul><li>Prima lettura delle esigenze amministrative e organizzative.</li><li>Orientamento ai servizi sociali e sociosanitari territoriali.</li><li>Aiuto nel distinguere gli interlocutori e i passaggi da verificare.</li></ul></details>
           </article>
           <article class="service-card">
             <h3>Autonomia e vita quotidiana</h3>
             <p>Riconoscere gli ostacoli che possono limitare la partecipazione, l'accessibilità e la gestione delle necessità quotidiane.</p>
-            <details><summary>Approfondisci</summary><ul><li>Ascolto delle difficoltà legate a spostamenti, abitazione e accesso ai servizi.</li><li>Informazioni sui servizi territoriali da consultare.</li><li>Orientamento in presenza di bisogni legati alla disabilità o alla non autosufficienza.</li></ul></details>
+            <details name="terza-eta-approfondimenti"><summary>Approfondisci</summary><ul><li>Ascolto delle difficoltà legate a spostamenti, abitazione e accesso ai servizi.</li><li>Informazioni sui servizi territoriali da consultare.</li><li>Orientamento in presenza di bisogni legati alla disabilità o alla non autosufficienza.</li></ul></details>
           </article>
           <article class="service-card">
             <h3>Tutela economica e dei consumatori</h3>
             <p>Orientarsi in caso di bollette, contratti, richieste di pagamento, difficoltà debitorie o altre problematiche nei rapporti con i fornitori.</p>
-            <details><summary>Approfondisci</summary><p>Un primo confronto può aiutare a ricostruire il problema, identificare la documentazione essenziale e valutare quale percorso informativo o professionale sia appropriato.</p><p><a class="contact-link" href="sovraindebitamento-premium.html">Scopri il servizio Sovraindebitamento</a></p></details>
+            <details name="terza-eta-approfondimenti"><summary>Approfondisci</summary><p>Un primo confronto può aiutare a ricostruire il problema, identificare la documentazione essenziale e valutare quale percorso informativo o professionale sia appropriato.</p><p><a class="contact-link" href="sovraindebitamento-premium.html">Scopri il servizio Sovraindebitamento</a></p></details>
           </article>
           <article class="service-card">
             <h3>Solitudine e partecipazione sociale</h3>
             <p>Ascoltare le situazioni di isolamento e favorire la conoscenza delle opportunità di incontro, relazione e supporto presenti sul territorio.</p>
-            <details><summary>Approfondisci</summary><ul><li>Ascolto rispettoso delle esigenze personali.</li><li>Orientamento verso associazioni, servizi di prossimità e iniziative territoriali.</li><li>Informazioni sulle risorse disponibili, senza sovrapporsi a quelle esistenti.</li></ul></details>
+            <details name="terza-eta-approfondimenti"><summary>Approfondisci</summary><ul><li>Ascolto rispettoso delle esigenze personali.</li><li>Orientamento verso associazioni, servizi di prossimità e iniziative territoriali.</li><li>Informazioni sulle risorse disponibili, senza sovrapporsi a quelle esistenti.</li></ul></details>
           </article>
           <article class="service-card">
             <h3>Famiglie e persone di riferimento</h3>
             <p>Un confronto per chi affianca una persona anziana e deve orientarsi tra esigenze pratiche, servizi e decisioni da organizzare.</p>
-            <details><summary>Approfondisci</summary><p>Il confronto riguarda la situazione e le possibili risorse, nel rispetto della volontà, della riservatezza e del ruolo della persona interessata.</p><p><a class="contact-link" href="#famiglie">Vai alla sezione dedicata alle famiglie</a></p></details>
+            <details name="terza-eta-approfondimenti"><summary>Approfondisci</summary><p>Il confronto riguarda la situazione e le possibili risorse, nel rispetto della volontà, della riservatezza e del ruolo della persona interessata.</p><p><a class="contact-link" href="#famiglie">Vai alla sezione dedicata alle famiglie</a></p></details>
           </article>
         </div>
       </div>
@@ -518,11 +536,11 @@
           <h2 id="domande">Da dove iniziare?</h2>
         </div>
         <div class="faq">
-          <details><summary>Posso chiedere un orientamento per un genitore o un familiare?</summary><p>Sì. Un familiare può chiedere informazioni generali e un primo confronto. Per gestire dati o situazioni personali di un'altra persona è necessario rispettarne la volontà, le eventuali autorizzazioni e la riservatezza.</p></details>
-          <details><summary>Non so a quale ufficio rivolgermi. Posso contattarvi?</summary><p>È proprio uno degli obiettivi del servizio: comprendere la necessità e aiutare a individuare il soggetto più competente a cui rivolgersi.</p></details>
-          <details><summary>Mi serve un ISEE o altra documentazione prima di contattarvi?</summary><p>Non per il primo confronto. Descrivi brevemente la necessità; solo in seguito si valuterà quali documenti siano eventualmente utili.</p></details>
-          <details><summary>ANIeC eroga direttamente assistenza sanitaria o domiciliare?</summary><p>Questa pagina riguarda il servizio informativo e orientativo. Non sostituisce l'assistenza sanitaria, domiciliare, sociale o le attività riservate ai soggetti competenti.</p></details>
-          <details><summary>Come posso tutelarmi se ho ricevuto una richiesta sospetta?</summary><p>Puoi chiedere un primo orientamento per comprendere la situazione e individuare i canali di tutela. Non inviare password, codici di sicurezza o dati bancari al servizio.</p></details>
+          <details name="terza-eta-approfondimenti"><summary>Posso chiedere un orientamento per un genitore o un familiare?</summary><p>Sì. Un familiare può chiedere informazioni generali e un primo confronto. Per gestire dati o situazioni personali di un'altra persona è necessario rispettarne la volontà, le eventuali autorizzazioni e la riservatezza.</p></details>
+          <details name="terza-eta-approfondimenti"><summary>Non so a quale ufficio rivolgermi. Posso contattarvi?</summary><p>È proprio uno degli obiettivi del servizio: comprendere la necessità e aiutare a individuare il soggetto più competente a cui rivolgersi.</p></details>
+          <details name="terza-eta-approfondimenti"><summary>Mi serve un ISEE o altra documentazione prima di contattarvi?</summary><p>Non per il primo confronto. Descrivi brevemente la necessità; solo in seguito si valuterà quali documenti siano eventualmente utili.</p></details>
+          <details name="terza-eta-approfondimenti"><summary>ANIeC eroga direttamente assistenza sanitaria o domiciliare?</summary><p>Questa pagina riguarda il servizio informativo e orientativo. Non sostituisce l'assistenza sanitaria, domiciliare, sociale o le attività riservate ai soggetti competenti.</p></details>
+          <details name="terza-eta-approfondimenti"><summary>Come posso tutelarmi se ho ricevuto una richiesta sospetta?</summary><p>Puoi chiedere un primo orientamento per comprendere la situazione e individuare i canali di tutela. Non inviare password, codici di sicurezza o dati bancari al servizio.</p></details>
         </div>
       </div>
     </section>
@@ -561,6 +579,22 @@
     <div class="footer-bottom">© ANIeC APS - Tutti i diritti riservati</div>
   </footer>
   <script>
+    // Un solo approfondimento aperto per volta, anche nei browser meno recenti.
+    const approfondimenti = Array.from(document.querySelectorAll('details[name="terza-eta-approfondimenti"]'));
+    approfondimenti.forEach(function(item) {
+      item.addEventListener('toggle', function() {
+        if(item.open) {
+          approfondimenti.forEach(function(other) {
+            if(other !== item && other.open) other.open = false;
+          });
+        }
+      });
+    });
+    document.querySelectorAll('.service-nav a[href^="#"]').forEach(function(link) {
+      link.addEventListener('click', function() {
+        approfondimenti.forEach(function(item) { item.open = false; });
+      });
+    });
     document.addEventListener('keydown', function(e) {
       if(e.key === 'Escape') {
         const nav = document.querySelector('.mobile-nav[open]');
