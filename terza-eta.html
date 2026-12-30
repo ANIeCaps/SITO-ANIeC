@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terza età – DIRITTI &amp; DIFESA | ANIeC APS</title>
+  <meta name="description" content="ANIeC APS offre ascolto e orientamento alle persone anziane e alle loro famiglie per comprendere i propri diritti, conoscere i servizi territoriali e affrontare situazioni di fragilità.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root{
+      --blue:#003366;--green:#006b3f;--deep:#173b39;--sage:#4a7768;
+      --sand:#f5eee2;--cream:#fcfaf5;--light:#eff6f2;--white:#fff;
+      --ink:#3b4e56;--line:rgba(0,51,102,.13);--shadow:0 15px 44px rgba(0,51,102,.09);
+      --radius:26px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:126px}
+    body{font-family:Helvetica,Arial,sans-serif;color:var(--blue);background:var(--cream);font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,summary{font:inherit}
+    img{display:block;max-width:100%;height:auto}
+    a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #15784a;outline-offset:4px}
+    [hidden]{display:none!important}
+    .skip{position:fixed;top:8px;left:8px;z-index:2000;padding:10px 18px;background:var(--blue);color:#fff;border-radius:8px;transform:translateY(-140%)}
+    .skip:focus{transform:translateY(0)}
+    .site-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);box-shadow:0 8px 26px rgba(0,51,102,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .site-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 60px;max-width:1540px;margin:0 auto}
+    .brand{display:block;flex:0 1 285px;min-width:0}
+    .brand img{height:92px;width:100%;object-fit:contain;object-position:left center}
+    .desktop-menu{display:flex;align-items:center;gap:clamp(16px,2.1vw,36px);font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;white-space:nowrap}
+    .desktop-menu a:hover,.text-link:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+    .nav-cta{flex:none;padding:12px 28px;background:var(--green);color:white;border-radius:999px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;white-space:nowrap;box-shadow:0 8px 20px rgba(0,107,63,.18)}
+    .nav-cta:hover,.btn-primary:hover{background:#005332}
+    .mobile-nav{display:none}
+    .container{max-width:1220px;margin:0 auto;padding:0 50px}
+    .section{padding:80px 0}
+    .section.soft{background:linear-gradient(180deg,#f3f6f1,#f8fbf8)}
+    .section.white{background:#fff}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--green);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:16px;line-height:1.4}
+    .eyebrow::before{content:"";width:28px;flex-shrink:0;height:2px;background:currentColor;border-radius:10px}
+    h1,h2,h3{line-height:1.17}
+    h1{font-size:clamp(2.35rem,4.2vw,4.25rem);font-weight:900;letter-spacing:-.045em;max-width:680px}
+    h1 span{display:block;color:var(--green)}
+    h2{font-size:clamp(1.85rem,3vw,2.8rem);font-weight:900;letter-spacing:-.033em}
+    h3{font-size:1.28rem;font-weight:800}
+    p{color:var(--ink)}
+    .intro{max-width:800px;margin-bottom:34px}
+    .intro p{margin-top:16px;font-size:18px}
+    .intro.center{text-align:center;margin:0 auto 38px}
+    .intro.center .eyebrow{justify-content:center}
+    .hero{position:relative;background:radial-gradient(ellipse at 86% 20%,rgba(150,181,160,.25),transparent 42%),linear-gradient(118deg,#fcfaf5 5%,#f1ede2 57%,#eff6f2 100%);overflow:hidden}
+    .hero-wrap{position:relative;display:grid;grid-template-columns:1.03fr .97fr;gap:50px;align-items:center;padding-top:62px;padding-bottom:72px}
+    .hero-copy{position:relative;z-index:1}
+    .hero-copy p{font-size:clamp(1.05rem,1.38vw,1.2rem);line-height:1.75;max-width:640px;margin:24px 0 28px}
+    .hero-media{position:relative;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center}
+    .hero-media::before{content:"";position:absolute;inset:7% -4% -4% 12%;border-radius:52% 48% 40% 60%;background:rgba(104,144,122,.16);filter:blur(12px)}
+    .hero-media img{position:relative;aspect-ratio:3/2;width:100%;object-fit:cover;object-position:55% center;border-radius:32px 32px 100px 32px;box-shadow:0 28px 54px rgba(23,59,57,.16);border:6px solid rgba(255,255,255,.55)}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 22px;font-size:15px;font-weight:800;line-height:1.4;border-radius:999px;text-align:center;transition:background .22s}
+    .btn-primary{background:var(--green);color:#fff;box-shadow:0 10px 22px rgba(0,107,63,.17)}
+    .btn-secondary{background:rgba(255,255,255,.82);border:1px solid rgba(0,51,102,.18)}
+    .btn-secondary:hover{background:#fff}
+    .service-nav-wrap{position:relative;margin-top:-22px;z-index:3}
+    .service-nav{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+    .service-nav a{min-width:0;padding:20px 19px;display:flex;gap:6px;flex-direction:column;justify-content:center;text-align:center;border-right:1px solid var(--line);line-height:1.35}
+    .service-nav a:last-child{border-right:0}
+    .service-nav a strong{color:var(--green);font-size:17px}
+    .service-nav a span{color:var(--ink);font-size:14px}
+    .service-nav a:hover,.service-nav a:focus-visible{background:#eef6f1}
+    .manifesto{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+    .manifesto h2{margin-bottom:20px}
+    .manifesto p{margin-top:14px}
+    .manifesto-note{position:relative;overflow:hidden;padding:38px;border-radius:var(--radius);background:linear-gradient(135deg,#123b50,#245951);color:white;box-shadow:var(--shadow)}
+    .manifesto-note::after{content:"";position:absolute;right:-60px;bottom:-75px;width:250px;height:250px;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025);pointer-events:none}
+    .manifesto-note h3{font-size:clamp(1.5rem,2vw,2rem);margin-bottom:15px}
+    .manifesto-note p{color:#eef5f1;margin:0;max-width:500px;position:relative;z-index:1}
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+    .service-card{position:relative;padding:26px;background:#fff;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+    .service-card::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--sage);margin-bottom:19px}
+    .service-card h3{margin-bottom:14px}
+    .service-card p{font-size:16px;line-height:1.65}
+    .service-card details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+    summary{cursor:pointer;line-height:1.45;font-weight:800}
+    summary::marker{color:var(--green)}
+    .service-card summary{font-size:16px;color:var(--green);min-height:38px}
+    .service-card details p{margin:8px 0}
+    .service-card details ul{padding-left:20px;font-size:15.5px;color:var(--ink);line-height:1.65}
+    details[open] summary{margin-bottom:9px}
+    .safety-section{background:linear-gradient(120deg,#f3ebdc,#fdfbf6 75%);border-block:1px solid #e6dfd0}
+    .safety-wrap{display:grid;grid-template-columns:.94fr 1.06fr;gap:48px;align-items:center}
+    .safety-wrap p{margin-top:16px}
+    .safety-tips{display:grid;gap:12px}
+    .safety-tip{display:grid;grid-template-columns:14px 1fr;gap:13px;padding:18px 22px;border-radius:16px;background:rgba(255,255,255,.86);border:1px solid #e3dccf}
+    .safety-tip::before{content:"";background:var(--sage);height:10px;width:10px;border-radius:100%;margin-top:10px}
+    .safety-tip h3{font-size:17px;margin-bottom:4px}
+    .safety-tip p{font-size:15.5px;line-height:1.55;margin:0}
+    .family-wrap{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+    .family-wrap .intro{margin-bottom:17px}
+    .family-panel{background:linear-gradient(150deg,#edf5ef,#fdfbf7);border:1px solid #dfe9e1;box-shadow:var(--shadow);border-radius:var(--radius);padding:30px}
+    .family-panel h3{margin-bottom:12px}
+    .family-panel ul{padding-left:23px}
+    .family-panel li{padding:5px 0;color:var(--ink)}
+    .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .step{padding:23px 20px;border-top:3px solid #87a698;background:#fff;border-radius:0 0 16px 16px}
+    .step span{font-size:27px;font-weight:900;color:#476e60;line-height:1}
+    .step h3{margin:14px 0 10px;font-size:19px}
+    .step p{font-size:16px;line-height:1.6}
+    .checklist{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:23px;padding:28px;border:1px solid var(--line);border-radius:22px;background:#fff}
+    .checklist h3{margin-bottom:12px}
+    .checklist ul{padding-left:23px;color:var(--ink)}
+    .checklist p{font-size:16px}
+    .network{background:linear-gradient(135deg,#123a50,#23594e);border-radius:var(--radius);padding:40px;color:#fff;box-shadow:var(--shadow)}
+    .network .eyebrow{color:#e0e9ce}
+    .network .intro{max-width:860px;margin-bottom:26px}
+    .network p{color:#eff5f4}
+    .network-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .network-card{padding:20px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.105);border-radius:18px}
+    .network-card h3{font-size:18px;margin-bottom:10px;color:#fff}
+    .network-card p{font-size:15.5px;line-height:1.55}
+    .network-note{font-size:15px;margin-top:22px}
+    .faq{max-width:900px;margin:0 auto}
+    .faq details{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 7px 20px rgba(0,51,102,.035);padding:17px 22px;margin-bottom:12px}
+    .faq summary{font-size:18px;color:var(--blue)}
+    .faq p{margin-top:10px;font-size:16.5px;padding:0 0 3px 14px}
+    .contact-box{display:grid;grid-template-columns:1.07fr .93fr;gap:34px;align-items:center;border:1px solid #dbe8df;padding:40px;background:linear-gradient(120deg,#f8fbf7,#ebf4ee);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .contact-box p{margin:17px 0}
+    .contact-links{display:grid;gap:14px}
+    .contact-links a{display:flex;flex-direction:column;gap:4px;padding:21px 23px;background:#fff;border:1px solid var(--line);border-radius:18px;font-weight:800;overflow-wrap:anywhere;line-height:1.5}
+    .contact-links a span{font-size:14px;color:var(--green);font-weight:700}
+    .contact-links a:hover{border-color:var(--green)}
+    .contact-note{font-size:14px;color:var(--ink)}
+    .contact-link{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+    /* Footer comune ANIeC */
+    .site-footer{position:relative;padding:28px 60px 0;background:#fff;overflow:hidden;border-top:1px solid #eef2f8}
+    .site-footer::before{content:"";position:absolute;left:0;right:0;bottom:34px;height:155px;background:url('footer-clean.png') center bottom/cover no-repeat;opacity:.92}
+    .footer-card{position:relative;z-index:1;max-width:1180px;margin:0 auto 28px;padding:30px 48px;min-height:170px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.48));border:1px solid rgba(255,255,255,.75);border-radius:28px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+    .footer-logo{height:90px;width:auto;max-width:320px;object-fit:contain;margin-bottom:12px}
+    .footer-payoff{font-size:15px;line-height:1.55;color:var(--blue)}
+    .footer-payoff strong{font-weight:800;font-style:italic}
+    .footer-right{text-align:right;font-size:14px;line-height:1.8}
+    .footer-right p{color:var(--blue)}
+    .footer-right h3{font-size:20px;margin-bottom:6px}
+    .footer-bottom{position:relative;text-align:center;padding:11px 20px;font-size:12px;font-weight:700;color:var(--blue);background:rgba(255,255,255,.84);border-top:1px solid var(--line)}
+    @media(max-width:1100px){
+      .site-nav{padding:12px 30px}.brand{flex-basis:240px}.brand img{height:80px}.desktop-menu{gap:16px}.nav-cta{padding:11px 20px}
+      .container{padding-inline:32px}.hero-wrap{gap:32px;grid-template-columns:1.04fr .96fr}.hero-media img{aspect-ratio:3/2}
+      .network-grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:850px){
+      html{scroll-padding-top:102px}
+      .site-nav{padding:12px 20px;gap:12px}.brand{flex-basis:220px}.brand img{height:65px}.desktop-menu,.nav-cta{display:none}
+      .mobile-nav{display:block;flex:none}
+      .mobile-nav summary{padding:9px 13px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:#fff;color:var(--blue);min-height:44px}
+      .mobile-nav-menu{position:absolute;left:20px;right:20px;top:100%;display:grid;gap:4px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+      .mobile-nav-menu a{min-height:44px;display:flex;align-items:center;padding:9px 12px;border-radius:8px;font-size:16px;font-weight:700}
+      .mobile-nav-menu a:hover{background:#edf5ee}
+      .container{padding-inline:24px}
+      .hero-wrap,.manifesto,.safety-wrap,.family-wrap,.contact-box{grid-template-columns:1fr}
+      .hero-wrap{padding-top:38px;padding-bottom:50px;gap:26px}
+      .hero-media{max-width:620px}.hero-media img{aspect-ratio:3/2;object-position:50% 45%;border-radius:24px}
+      .hero-media::before{display:none}
+      .service-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .service-nav a:nth-child(2){border-right:0}.service-nav a:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .section{padding:59px 0}.site-footer{padding:24px 20px 0}
+    }
+    @media(max-width:560px){
+      body{font-size:17px}.container{padding-inline:18px}
+      .site-nav{padding-inline:16px}.brand img{height:60px}.mobile-nav summary{padding:10px 12px}
+      h1{font-size:clamp(2rem,10vw,2.75rem)} h2{font-size:1.9rem}
+      .hero-wrap{padding-top:32px;padding-bottom:46px}.hero-copy p{margin-top:18px;margin-bottom:23px}
+      .actions{align-items:stretch;flex-direction:column}.btn{width:100%}
+      .hero-media img{aspect-ratio:3/2;border-width:4px}
+      .service-nav-wrap{margin-top:-17px}.service-nav a{padding:16px 10px}.service-nav a strong{font-size:16px}.service-nav a span{font-size:13px}
+      .section{padding:49px 0}.intro{margin-bottom:25px}.intro p{font-size:17px}
+      .service-grid,.steps,.checklist,.network-grid,.footer-card{grid-template-columns:1fr}
+      .manifesto-note,.family-panel,.network,.contact-box,.checklist{padding:25px 20px}
+      .safety-wrap,.family-wrap,.contact-box{gap:24px}
+      .service-card{padding:23px}.safety-tip{padding:16px}
+      .network-card{padding:18px}.faq details{padding:16px 17px}
+      .footer-card{padding:24px 20px;gap:20px;text-align:center}.footer-logo{margin-inline:auto;height:68px;max-width:230px}.footer-right{text-align:center}
+      .mobile-nav-menu{left:16px;right:16px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto principale</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <a class="brand" href="index.html#home" aria-label="Torna alla Home ANIeC APS"><img src="logo-diritti-difesa.png" alt="DIRITTI &amp; DIFESA - ANIeC APS" width="1959" height="617"></a>
+      <div class="desktop-menu">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#chi-siamo">Chi siamo</a>
+        <a href="index.html#processo">Progettazione</a>
+        <a href="index.html#servizi">Servizi</a>
+        <a href="index.html#contatti">Contatti</a>
+      </div>
+      <a class="nav-cta" href="#contatto-terza-eta">Contattaci &gt;</a>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-nav-menu">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#chi-siamo">Chi siamo</a>
+          <a href="index.html#processo">Progettazione</a>
+          <a href="index.html#servizi">Servizi</a>
+          <a href="index.html#contatti">Contatti</a>
+          <a href="#contatto-terza-eta" onclick="this.closest('details').removeAttribute('open')">Contatta il servizio</a>
+        </div>
+      </details>
+    </nav>
+  </header>
+
+  <main id="contenuto">
+    <section class="hero" aria-labelledby="titolo">
+      <div class="container hero-wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">Terza età · Diritti e autonomia</span>
+          <h1 id="titolo">Ogni età ha diritto <span>a una vita dignitosa e autonoma.</span></h1>
+          <p>Ascoltare, informare e orientare le persone anziane e le loro famiglie, aiutandole a comprendere i propri diritti, ad accedere ai servizi e ad affrontare le difficoltà della vita quotidiana.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contatto-terza-eta">Richiedi un primo orientamento</a>
+            <a class="btn btn-secondary" href="#servizio-terza-eta">Scopri come possiamo aiutarti</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img width="1536" height="1024" src="hero-terza-eta-aniec.png" alt="Due persone anziane dialogano con una referente di un servizio di ascolto">
+        </div>
+      </div>
+    </section>
+
+    <div class="container service-nav-wrap">
+      <nav class="service-nav" aria-label="Argomenti della pagina">
+        <a href="#servizio-terza-eta"><strong>Diritti e tutele</strong><span>Informazioni e orientamento</span></a>
+        <a href="#rete-terza-eta"><strong>Servizi e territorio</strong><span>A chi rivolgersi</span></a>
+        <a href="#prevenzione"><strong>Protezione</strong><span>Truffe, raggiri e fragilità</span></a>
+        <a href="#famiglie"><strong>Famiglie e caregiver</strong><span>Affrontare insieme le difficoltà</span></a>
+      </nav>
+    </div>
+
+    <section class="section" aria-labelledby="visione">
+      <div class="container manifesto">
+        <div>
+          <span class="eyebrow">La nostra visione</span>
+          <h2 id="visione">L'età non deve diventare una barriera.</h2>
+          <p>Invecchiare è una fase della vita, non una perdita di valore. La persona anziana ha esigenze, desideri, capacità e diritti che meritano ascolto e rispetto. Difficoltà amministrative, economiche, familiari o di accesso ai servizi non dovrebbero trasformarsi in solitudine.</p>
+          <p>DIRITTI &amp; DIFESA vuole essere un punto di riferimento per comprendere le situazioni, fare ordine tra le informazioni e individuare i percorsi più appropriati, nel rispetto delle scelte e dell'autonomia della persona.</p>
+        </div>
+        <aside class="manifesto-note">
+          <h3>La persona prima della pratica.</h3>
+          <p>Un primo ascolto può aiutare a distinguere necessità, priorità e possibili interlocutori. Non sostituiamo medici, servizi pubblici, CAF, patronati o professionisti competenti: orientiamo e favoriamo un collegamento più consapevole con le risorse disponibili.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section soft" id="servizio-terza-eta" aria-labelledby="ambiti">
+      <div class="container">
+        <div class="intro center">
+          <span class="eyebrow">Come possiamo aiutarti</span>
+          <h2 id="ambiti">Un orientamento che parte dalla vita di tutti i giorni.</h2>
+          <p>Sei ambiti per capire meglio quali strumenti, informazioni e interlocutori possono rispondere alle necessità della persona e della famiglia.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <h3>Diritti e agevolazioni</h3>
+            <p>Comprendere le opportunità di sostegno e i canali a cui rivolgersi per informazioni, prestazioni e agevolazioni.</p>
+            <details><summary>Approfondisci</summary><ul><li>Informazioni sulle possibili misure di sostegno e sui requisiti da verificare.</li><li>Orientamento verso uffici pubblici, CAF e patronati.</li><li>Organizzazione dei quesiti prima di un appuntamento.</li></ul></details>
+          </article>
+          <article class="service-card">
+            <h3>Pratiche e servizi socio-assistenziali</h3>
+            <p>Individuare il servizio competente quando le procedure, le comunicazioni o l'accesso agli sportelli risultano complessi.</p>
+            <details><summary>Approfondisci</summary><ul><li>Prima lettura delle esigenze amministrative e organizzative.</li><li>Orientamento ai servizi sociali e sociosanitari territoriali.</li><li>Aiuto nel distinguere gli interlocutori e i passaggi da verificare.</li></ul></details>
+          </article>
+          <article class="service-card">
+            <h3>Autonomia e vita quotidiana</h3>
+            <p>Riconoscere gli ostacoli che possono limitare la partecipazione, l'accessibilità e la gestione delle necessità quotidiane.</p>
+            <details><summary>Approfondisci</summary><ul><li>Ascolto delle difficoltà legate a spostamenti, abitazione e accesso ai servizi.</li><li>Informazioni sui servizi territoriali da consultare.</li><li>Orientamento in presenza di bisogni legati alla disabilità o alla non autosufficienza.</li></ul></details>
+          </article>
+          <article class="service-card">
+            <h3>Tutela economica e dei consumatori</h3>
+            <p>Orientarsi in caso di bollette, contratti, richieste di pagamento, difficoltà debitorie o altre problematiche nei rapporti con i fornitori.</p>
+            <details><summary>Approfondisci</summary><p>Un primo confronto può aiutare a ricostruire il problema, identificare la documentazione essenziale e valutare quale percorso informativo o professionale sia appropriato.</p><p><a class="contact-link" href="sovraindebitamento-premium.html">Scopri il servizio Sovraindebitamento</a></p></details>
+          </article>
+          <article class="service-card">
+            <h3>Solitudine e partecipazione sociale</h3>
+            <p>Ascoltare le situazioni di isolamento e favorire la conoscenza delle opportunità di incontro, relazione e supporto presenti sul territorio.</p>
+            <details><summary>Approfondisci</summary><ul><li>Ascolto rispettoso delle esigenze personali.</li><li>Orientamento verso associazioni, servizi di prossimità e iniziative territoriali.</li><li>Informazioni sulle risorse disponibili, senza sovrapporsi a quelle esistenti.</li></ul></details>
+          </article>
+          <article class="service-card">
+            <h3>Famiglie e persone di riferimento</h3>
+            <p>Un confronto per chi affianca una persona anziana e deve orientarsi tra esigenze pratiche, servizi e decisioni da organizzare.</p>
+            <details><summary>Approfondisci</summary><p>Il confronto riguarda la situazione e le possibili risorse, nel rispetto della volontà, della riservatezza e del ruolo della persona interessata.</p><p><a class="contact-link" href="#famiglie">Vai alla sezione dedicata alle famiglie</a></p></details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section safety-section" id="prevenzione" aria-labelledby="protezione">
+      <div class="container safety-wrap">
+        <div>
+          <span class="eyebrow">Prevenzione e protezione</span>
+          <h2 id="protezione">La fiducia non deve diventare un punto debole.</h2>
+          <p>Telefonate sospette, richieste di denaro, contratti poco chiari o pressioni da parte di terzi possono generare disorientamento. Anche chi assiste una persona anziana può avere bisogno di un primo confronto per capire come muoversi.</p>
+          <p>Il servizio offre ascolto e orientamento, senza sostituire le autorità, i professionisti o i canali ufficiali di tutela.</p>
+          <div class="actions" style="margin-top:23px"><a class="btn btn-primary" href="#contatto-terza-eta">Parla con noi</a></div>
+        </div>
+        <div class="safety-tips">
+          <article class="safety-tip"><div><h3>Richieste di denaro o dati personali</h3><p>Prenditi il tempo necessario per verificare la provenienza di una richiesta prima di fornire dati, credenziali o effettuare pagamenti.</p></div></article>
+          <article class="safety-tip"><div><h3>Contratti, vendite e pressioni</h3><p>Se qualcosa non è chiaro, chiedi spiegazioni e un confronto prima di sottoscrivere o assumere impegni.</p></div></article>
+          <article class="safety-tip"><div><h3>Situazioni di controllo, abuso o trascuratezza</h3><p>Una persona che si sente in difficoltà può rivolgersi a un servizio competente o chiedere un orientamento riservato. In caso di pericolo immediato contatta i servizi di emergenza.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="famiglie" aria-labelledby="caregiver">
+      <div class="container family-wrap">
+        <div>
+          <div class="intro">
+            <span class="eyebrow">Famiglie e caregiver</span>
+            <h2 id="caregiver">Affiancare una persona è anche saper chiedere supporto.</h2>
+            <p>Chi si prende cura di un familiare può trovarsi a gestire contemporaneamente documenti, appuntamenti, bisogni quotidiani e decisioni difficili.</p>
+          </div>
+          <p>Un primo orientamento può aiutare a riconoscere le priorità e a individuare i servizi più adeguati, senza sostituire la persona anziana nelle scelte che la riguardano.</p>
+        </div>
+        <aside class="family-panel">
+          <h3>Ci si può rivolgere allo sportello per:</h3>
+          <ul>
+            <li>Comprendere come rivolgersi ai servizi comunali e sociosanitari.</li>
+            <li>Individuare informazioni utili sulla condizione di fragilità.</li>
+            <li>Fare ordine tra pratiche, scadenze e comunicazioni.</li>
+            <li>Valutare il corretto interlocutore quando occorre un approfondimento specialistico.</li>
+          </ul>
+          <p style="font-size:15px;margin-top:16px"><a class="contact-link" href="disabilita-diritti-difesa-aniec-v2.html">Consulta anche la pagina Disabilità</a>.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section soft" aria-labelledby="metodo">
+      <div class="container">
+        <div class="intro center">
+          <span class="eyebrow">Il metodo ANIeC</span>
+          <h2 id="metodo">Un percorso semplice, senza complicare le cose.</h2>
+          <p>Il primo contatto serve a comprendere il bisogno e a valutare quale percorso sia più adatto alla situazione concreta.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span>01</span><h3>Ascoltiamo</h3><p>Partiamo dalla richiesta e dalla situazione della persona, senza giudizio.</p></article>
+          <article class="step"><span>02</span><h3>Facciamo chiarezza</h3><p>Separiamo le necessità immediate, le informazioni disponibili e i punti da approfondire.</p></article>
+          <article class="step"><span>03</span><h3>Orientiamo</h3><p>Individuiamo le risorse e i soggetti competenti da contattare.</p></article>
+          <article class="step"><span>04</span><h3>Valutiamo i passi successivi</h3><p>Quando utile, verifichiamo come organizzare il seguito, nel rispetto dei ruoli e dei limiti del servizio.</p></article>
+        </div>
+        <aside class="checklist">
+          <div><h3>Cosa serve per il primo contatto?</h3><ul><li>Una breve descrizione della necessità.</li><li>Il Comune o l'area territoriale di riferimento.</li><li>Un recapito per essere ricontattati.</li></ul></div>
+          <div><h3>Non occorre raccogliere tutto subito.</h3><p>Evita di inviare documentazione sanitaria, codici personali, documenti d'identità o altre informazioni riservate al primo contatto. Eventuali approfondimenti saranno concordati successivamente.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="rete-terza-eta" aria-labelledby="rete">
+      <div class="container">
+        <div class="network">
+          <div class="intro">
+            <span class="eyebrow">Rete territoriale</span>
+            <h2 id="rete">A ciascun bisogno il giusto interlocutore.</h2>
+            <p>La qualità dell'orientamento dipende dalla capacità di riconoscere le competenze di chi opera sul territorio. ANIeC favorisce il collegamento tra la persona e i servizi appropriati, senza sostituirsi ad essi.</p>
+          </div>
+          <div class="network-grid">
+            <article class="network-card"><h3>Comuni e servizi sociali</h3><p>Informazioni sui servizi, bisogni familiari e interventi di prossimità.</p></article>
+            <article class="network-card"><h3>Servizi sociosanitari</h3><p>Riferimenti per bisogni assistenziali e percorsi nelle strutture competenti.</p></article>
+            <article class="network-card"><h3>CAF, patronati e uffici pubblici</h3><p>Chiarimenti e assistenza per le pratiche di rispettiva competenza.</p></article>
+            <article class="network-card"><h3>Professionisti e Terzo Settore</h3><p>Approfondimenti specialistici e risorse associative o di comunità.</p></article>
+          </div>
+          <p class="network-note">Disponibilità e modalità di accesso ai servizi variano secondo il territorio e i requisiti della persona interessata.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" aria-labelledby="domande">
+      <div class="container">
+        <div class="intro center">
+          <span class="eyebrow">Domande frequenti</span>
+          <h2 id="domande">Da dove iniziare?</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Posso chiedere un orientamento per un genitore o un familiare?</summary><p>Sì. Un familiare può chiedere informazioni generali e un primo confronto. Per gestire dati o situazioni personali di un'altra persona è necessario rispettarne la volontà, le eventuali autorizzazioni e la riservatezza.</p></details>
+          <details><summary>Non so a quale ufficio rivolgermi. Posso contattarvi?</summary><p>È proprio uno degli obiettivi del servizio: comprendere la necessità e aiutare a individuare il soggetto più competente a cui rivolgersi.</p></details>
+          <details><summary>Mi serve un ISEE o altra documentazione prima di contattarvi?</summary><p>Non per il primo confronto. Descrivi brevemente la necessità; solo in seguito si valuterà quali documenti siano eventualmente utili.</p></details>
+          <details><summary>ANIeC eroga direttamente assistenza sanitaria o domiciliare?</summary><p>Questa pagina riguarda il servizio informativo e orientativo. Non sostituisce l'assistenza sanitaria, domiciliare, sociale o le attività riservate ai soggetti competenti.</p></details>
+          <details><summary>Come posso tutelarmi se ho ricevuto una richiesta sospetta?</summary><p>Puoi chiedere un primo orientamento per comprendere la situazione e individuare i canali di tutela. Non inviare password, codici di sicurezza o dati bancari al servizio.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contatto-terza-eta" aria-labelledby="contatto">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="eyebrow">Un primo contatto</span>
+            <h2 id="contatto">Non è necessario avere già tutte le risposte.</h2>
+            <p>Se hai bisogno di orientamento per te o per una persona anziana, raccontaci brevemente la situazione. Ti aiuteremo a capire quale interlocutore o percorso può essere più appropriato.</p>
+            <p class="contact-note">Il primo contatto è dedicato all'ascolto e all'orientamento. Non inviare documenti o dati sensibili. Per emergenze rivolgiti ai servizi competenti.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:diritti.difesa@aniecaps.it?subject=Richiesta%20di%20orientamento%20-%20Terza%20et%C3%A0"><span>Scrivici</span>diritti.difesa@aniecaps.it</a>
+            <a href="tel:+393279342883"><span>Chiamaci</span>+39 327 934 2883</a>
+            <a href="index.html#servizi"><span>Consulta anche</span>Tutti i servizi ANIeC</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-card">
+      <div>
+        <a href="index.html#home" aria-label="Torna alla Home ANIeC APS"><img src="logo-aniec.png" alt="ANIeC APS" class="footer-logo" width="1536" height="1024"></a>
+        <p class="footer-payoff">La struttura ideale per dare voce ai tuoi <strong>Diritti</strong>,<br>aiutandoti a svolgere con serenità i tuoi <strong>Doveri</strong>.</p>
+      </div>
+      <div class="footer-right">
+        <h3>ANIeC APS</h3>
+        <p>Associazione Nazionale</p><p>Imprenditori &amp; Consumatori</p>
+        <p>Email: <a href="mailto:info@aniecaps.it">info@aniecaps.it</a></p><p>Tel: <a href="tel:+393279342883">+39 3279342883</a></p><p>C.F. 95237870167</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© ANIeC APS - Tutti i diritti riservati</div>
+  </footer>
+  <script>
+    document.addEventListener('keydown', function(e) {
+      if(e.key === 'Escape') {
+        const nav = document.querySelector('.mobile-nav[open]');
+        if(nav) { nav.open = false; nav.querySelector('summary').focus(); }
+      }
+    });
+  </script>
+</body>
+</html>
