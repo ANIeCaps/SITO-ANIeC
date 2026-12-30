@@ -1419,6 +1419,75 @@ p{
 .safe-box{
   border-radius:28px;
 }
+
+/* Navigazione del sito: il pulsante di uscita rapida rimane separato. */
+.header{
+  grid-template-columns:minmax(180px,250px) minmax(0,1fr) max-content;
+  gap:18px;
+  padding:0 170px 0 30px;
+}
+.header .brand-logo{width:100%;max-width:250px}
+.header .brand-logo img{width:100%;height:auto;max-height:82px}
+.header .nav{gap:clamp(12px,1.1vw,18px);font-size:12px}
+.header .nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.header .private{padding:12px 18px;font-size:11px}
+.header a:focus-visible,
+.mobile-nav summary:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:3px;
+  border-radius:4px;
+}
+.mobile-nav{display:none}
+#rete-territoriale,#contatto-protetto,#supporto{scroll-margin-top:125px}
+@media(max-width:1150px){
+  .header{
+    height:auto;
+    padding:12px 16px 10px;
+    grid-template-columns:minmax(0,1fr) 138px;
+    gap:8px;
+  }
+  .header .brand-logo{width:100%;max-width:240px;grid-column:1}
+  .header .brand-logo img{max-height:66px}
+  .header .nav,.header .private{display:none}
+  .mobile-nav{display:block;grid-column:1/-1}
+  .mobile-nav summary{
+    width:max-content;
+    max-width:100%;
+    padding:8px 12px;
+    border:1px solid rgba(9,47,93,.22);
+    border-radius:999px;
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer;
+    background:rgba(255,255,255,.82);
+  }
+  .mobile-nav-links{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+    margin-top:8px;
+    padding:8px;
+    border:1px solid rgba(9,47,93,.12);
+    border-radius:14px;
+    background:#fffaf6;
+  }
+  .mobile-nav-links a{
+    display:block;
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:700;
+  }
+  .mobile-nav-links a:hover{background:#f2e7e2}
+  .mobile-protected-link{
+    grid-column:1/-1;
+    color:#fff;
+    background:var(--blue);
+    text-align:center;
+  }
+  .mobile-nav-links .mobile-protected-link:hover{background:var(--blue2)}
+  #rete-territoriale,#contatto-protetto,#supporto{scroll-margin-top:150px}
+}
 </style>
 </head>
 <body>
@@ -1428,14 +1497,30 @@ p{
 
 <main class="page">
   <header class="header">
-    <a class="brand-logo" href="#" aria-label="DIRITTI &amp; DIFESA - ANIeC APS">
+    <a class="brand-logo" href="index.html#home" aria-label="Torna alla Home ANIeC APS">
       <img src="logo-diritti-difesa.png" alt="DIRITTI &amp; DIFESA - ANIeC APS">
     </a>
-    <nav class="nav">
-      <a>Chi siamo</a><a>Diritti</a><a>Servizi</a><a>Aree tematiche⌄</a><a>Risorse</a><a>Contatti</a><a class="active">Violenza di genere</a>
+    <nav class="nav" aria-label="Navigazione principale">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#chi-siamo">Chi siamo</a>
+      <a href="index.html#processo">Progettazione</a>
+      <a href="index.html#servizi">Servizi</a>
+      <a href="#rete-territoriale">Risorse</a>
+      <a href="index.html#contatti">Contatti</a>
     </nav>
-    <a class="private">Assistenza privata</a>
-    <div class="search">⌕</div>
+    <a class="private" href="#contatto-protetto">Assistenza privata</a>
+    <details class="mobile-nav">
+      <summary>Menu di navigazione</summary>
+      <nav class="mobile-nav-links" aria-label="Navigazione da smartphone">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#chi-siamo">Chi siamo</a>
+        <a href="index.html#processo">Progettazione</a>
+        <a href="index.html#servizi">Servizi</a>
+        <a href="#rete-territoriale" onclick="this.closest('details').removeAttribute('open')">Risorse</a>
+        <a href="index.html#contatti">Contatti</a>
+        <a class="mobile-protected-link" href="#contatto-protetto" onclick="this.closest('details').removeAttribute('open')">Assistenza privata</a>
+      </nav>
+    </details>
   </header>
 
   <section class="hero">
@@ -1586,7 +1671,7 @@ p{
   </div>
 </section>
 
-  <section class="territory">
+  <section class="territory" id="rete-territoriale">
     <div class="territory-card">
       <div class="map-soft">
   <img src="rete-territoriale.png" alt="Rete territoriale">
