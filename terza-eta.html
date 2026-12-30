@@ -210,28 +210,22 @@
     .hero-copy{grid-column:1;align-self:center;z-index:2}
     .hero-copy p{margin:19px 0 23px}
     .hero-media{
-      position:absolute;inset:0 0 0 50%;z-index:0;
-      display:grid;place-items:center;overflow:hidden;
+      position:absolute;inset:0 0 0 48%;z-index:0;
+      display:block;overflow:hidden;
       width:auto;max-width:none;min-width:0;margin:0;
-      background:#e2e8da;
+      background:transparent;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.1) 3%,rgba(0,0,0,.72) 12%,#000 22%);
+      mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.1) 3%,rgba(0,0,0,.72) 12%,#000 22%);
     }
-    /* Riempimento scenografico: la copia sfocata estende la scena; la foto intera in primo piano non viene ritagliata. */
-    .hero-media::before{
-      content:"";display:block;position:absolute;inset:-20px;
-      z-index:0;border-radius:0;
-      background:url('hero-terza-eta-aniec.png') center/cover no-repeat;
-      filter:blur(20px) saturate(.87);opacity:.88;
-    }
+    /* Un'unica foto continua, senza raddoppi né bordi orizzontali. */
+    .hero-media::before,.hero-media::after{content:none;display:none}
     .hero-media img{
       position:absolute;inset:0;display:block;width:100%;height:100%;
-      max-width:none;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;
+      max-width:none;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:50% 43%;
       border:none;border-radius:0;box-shadow:none;
       -webkit-mask-image:none;mask-image:none;
       filter:blur(.8px) saturate(.94);
-    }
-    .hero-media::after{
-      content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-      background:linear-gradient(90deg,rgba(246,242,231,.73) 0%,rgba(246,242,231,.15) 4%,transparent 10%);
+      transform:scale(1.004);
     }
     .service-nav-wrap{margin-top:-17px}
     .service-nav{border:0;border-radius:20px;box-shadow:0 12px 30px rgba(0,51,102,.08)}
@@ -304,11 +298,10 @@
       .hero-media{
         position:relative;inset:auto;grid-column:1;
         aspect-ratio:3/2;width:100%;max-width:760px;height:auto;
-        justify-self:center;margin:0;background:#e2e8da;
-        border-radius:17px;
+        justify-self:center;margin:0;background:transparent;
+        border-radius:0;-webkit-mask-image:none;mask-image:none;
       }
-      .hero-media::after{background:linear-gradient(180deg,rgba(246,242,231,.07),transparent 14%)}
-      .hero-media img{width:100%;height:100%;object-fit:contain;border-radius:0;filter:blur(.6px) saturate(.94)}
+      .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0;filter:blur(.6px) saturate(.94);transform:none}
     }
     @media(max-width:850px){
       .section{padding:46px 0}
