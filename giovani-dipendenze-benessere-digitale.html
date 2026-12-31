@@ -58,8 +58,8 @@
     .btn-primary:hover{background:#283b7c}
     .btn-outline{border:1px solid rgba(38,48,90,.26);background:rgba(255,255,255,.55);color:var(--navy)}
     .btn-outline:hover{background:#fff}
-    /* Fascia introduttiva a tutta larghezza: il nodo si apre in percorsi autonomi. */
-    .hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(105deg,#edf0fc 0%,#e9edfa 50%,#f3dbe5 100%)}
+    /* Fascia introduttiva a tutta larghezza: la spirale si apre verso la luce. */
+    .hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(105deg,#eff3fa 0%,#dce7f3 44%,#c9d9ea 65%,#f8e6e1 100%)}
     .hero-wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:clamp(500px,37vw,665px);padding-top:56px;padding-bottom:58px}
     .hero-copy{position:relative;z-index:2;max-width:650px;grid-column:1}
     .hero h1{color:#182a51}
@@ -111,10 +111,10 @@
     .tema-digitale{--accent:#4b88ad;--tint:#e9f2fb}
     .tema-social{--accent:#b86c68;--tint:#fbece8}
     /* Richiami visivi: si ritagliano soltanto le curve aperte al margine destro del banner.
-       Maschere sfumate le allontanano dal testo; non si ripete il nodo o la figura intera. */
+       Maschere sfumate le allontanano dal testo; non si ripete la spirale o la figura intera. */
     .ribbon-detail{position:relative;isolation:isolate;overflow:hidden}
-    .ribbon-detail::after{content:"";position:absolute;inset:0 0 0 auto;width:38%;border-radius:inherit;background-image:url('hero-giovani-benessere-digitale-aniec.png');background-repeat:no-repeat;background-size:310% auto;background-size:max(310%,640px) auto;background-position:100% 65%;opacity:.27;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.16) 35%,rgba(0,0,0,.6) 65%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.16) 35%,rgba(0,0,0,.6) 65%,#000 100%);filter:blur(2px);pointer-events:none;z-index:-1}
-    .topic-note.ribbon-detail::after{width:50%;background-position:100% 78%;opacity:.21}
+    .ribbon-detail::after{content:"";position:absolute;inset:0 0 0 auto;width:38%;border-radius:inherit;background-image:url('hero-giovani-liberta-scelta-aniec.png');background-repeat:no-repeat;background-size:310% auto;background-size:max(310%,640px) auto;background-position:100% 65%;opacity:.22;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.16) 35%,rgba(0,0,0,.6) 65%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.16) 35%,rgba(0,0,0,.6) 65%,#000 100%);filter:blur(3px);pointer-events:none;z-index:-1}
+    .topic-note.ribbon-detail::after{width:50%;background-position:100% 78%;opacity:.18}
     .tema-gioco .ribbon-detail::after{background-position:100% 24%}
     .tema-digitale .ribbon-detail::after{background-position:100% 11%}
     .tema-social .ribbon-detail::after{background-position:100% 49%}
@@ -135,7 +135,7 @@
     .connection-band{padding:30px 34px;border-radius:25px;background:linear-gradient(110deg,#f6eee7,#ebe9f9);border:1px solid rgba(38,48,90,.07)}
     .connection-band h3{font-size:clamp(1.5rem,2.4vw,2rem);max-width:720px}
     .connection-band p{margin-top:11px;max-width:810px}
-    .connection-band.ribbon-detail::after{width:36%;opacity:.35;background-position:100% 48%}
+    .connection-band.ribbon-detail::after{width:36%;opacity:.26;background-position:100% 48%}
     .next-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
     .step{position:relative;padding:22px 4px 11px;border-top:3px solid var(--step,#6576b5)}
     .step:nth-child(2){--step:#a185c2}.step:nth-child(3){--step:#d79a68}
@@ -160,7 +160,7 @@
     .role ul{margin:12px 0 0;padding-left:20px;color:var(--ink)}
     .role li{font-size:16px;margin-top:6px}
     .role .status{color:#644b89;font-size:12px;text-transform:uppercase;font-weight:900;letter-spacing:.1em;margin-bottom:9px}
-    .future.ribbon-detail::after{width:42%;opacity:.25;background-position:100% 88%}
+    .future.ribbon-detail::after{width:42%;opacity:.21;background-position:100% 88%}
     .route-list{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
     .route{padding:17px 0;border-bottom:1px solid var(--line)}
     .route h3{font-size:18px;margin-bottom:6px}
@@ -187,7 +187,7 @@
     .related:nth-child(3)::after{background-position:100% 88%}
     .contact-box{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:34px;border-radius:25px;background:linear-gradient(120deg,#e7edfc,#f4e7f1);box-shadow:var(--shadow)}
     .contact-box p{margin-top:12px}
-    .contact-box.ribbon-detail::after{width:40%;opacity:.23;background-position:100% 50%}
+    .contact-box.ribbon-detail::after{width:40%;opacity:.20;background-position:100% 50%}
     .contact-note{font-size:14.5px;line-height:1.6}
     .contact-links{display:grid;gap:11px}
     .contact-links a{display:flex;flex-direction:column;gap:5px;padding:17px 20px;background:rgba(255,255,255,.94);border-radius:14px;font-weight:800;overflow-wrap:anywhere;line-height:1.5}
@@ -324,7 +324,7 @@
           </div>
           <div class="audience-links"><a class="text-link" href="#per-ragazzi">Per ragazzi e giovani</a><span aria-hidden="true">·</span><a class="text-link" href="#per-adulti">Per genitori ed educatori</a></div>
         </div>
-        <div class="hero-media" aria-hidden="true"><img src="hero-giovani-benessere-digitale-aniec.png" width="1536" height="1024" alt=""></div>
+        <div class="hero-media" aria-hidden="true"><img src="hero-giovani-liberta-scelta-aniec.png" width="1536" height="1024" alt=""></div>
       </div>
     </section>
 
