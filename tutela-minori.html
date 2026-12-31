@@ -87,28 +87,23 @@
     .help-number a{display:inline-block}
     .source-line{font-size:13px;margin-top:11px;color:#51616b;line-height:1.55}
     .source-line a{text-decoration:underline;text-underline-offset:3px}
-    .external-help{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;margin-top:24px;padding:24px 28px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 24px rgba(18,49,74,.05)}
+    .external-help{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:22px;margin-top:24px;padding:24px 28px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 24px rgba(18,49,74,.05)}
     .external-help-number{color:#6e3440;font-size:clamp(2rem,4vw,2.7rem);font-weight:900;letter-spacing:-.04em;line-height:1.05;padding-right:20px;border-right:1px solid var(--line);text-align:center}
     .external-help-number small{display:block;color:var(--ink);font-size:12px;font-weight:700;letter-spacing:0;margin-top:7px;line-height:1.3}
     .external-help-kicker{display:block;color:var(--petrol);font-size:12px;font-weight:800;letter-spacing:.07em;margin-bottom:5px;text-transform:uppercase}
     .external-help h3{font-size:1.1rem}
     .external-help p{font-size:14px;line-height:1.55;margin-top:6px}
-    .external-help-action{display:inline-flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:48px;gap:3px;padding:12px 19px;border:1px solid rgba(18,49,74,.2);border-radius:13px;font-size:14px;font-weight:800;color:var(--navy);transition:background .22s}
-    .external-help-action:hover{background:#edf5f2}
-    .external-help-action small{display:block;font-size:11px;font-weight:500;line-height:1.4;color:var(--ink)}
-    @media(max-width:850px){.external-help{grid-template-columns:auto minmax(0,1fr);gap:14px 18px}.external-help-action{grid-column:2;justify-self:start}}
-    @media(max-width:560px){.external-help{grid-template-columns:1fr;padding:20px;gap:13px}.external-help-number{border-right:0;border-bottom:1px solid var(--line);padding:0 0 13px;text-align:left}.external-help-action{grid-column:1;justify-self:stretch}.external-help p{font-size:14px}}
+    @media(max-width:850px){.external-help{gap:14px 18px}}
+    @media(max-width:560px){.external-help{grid-template-columns:1fr;padding:20px;gap:13px}.external-help-number{border-right:0;border-bottom:1px solid var(--line);padding:0 0 13px;text-align:left}.external-help p{font-size:14px}}
 
     /* Due percorsi d'ingresso, senza mescolare linguaggi diversi. */
     .choice-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:24px}
     .choice-top .intro{margin:0;max-width:790px}
     .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
     .choice{position:relative;overflow:hidden;isolation:isolate;border-radius:27px;padding:34px 32px;min-height:265px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;box-shadow:var(--shadow)}
-    .choice::after{content:"";position:absolute;right:-84px;bottom:-123px;width:310px;height:310px;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 34px rgba(255,255,255,.04),0 0 0 70px rgba(255,255,255,.025);z-index:-1;pointer-events:none}
     .youth-choice{background:linear-gradient(135deg,#145953,#247d6a);color:#fff}
     .youth-choice p{color:#f0faf6}
     .adult-choice{background:linear-gradient(135deg,#faf1dc,#f4e3ba);color:#23354a}
-    .adult-choice::after{border-color:rgba(173,116,43,.13);box-shadow:0 0 0 34px rgba(173,116,43,.045),0 0 0 70px rgba(173,116,43,.032)}
     .choice-tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;line-height:1.5}
     .choice h3{font-size:clamp(1.7rem,2.5vw,2.65rem);letter-spacing:-.035em;margin:10px 0 12px;text-wrap:balance}
     .choice p{font-size:16.5px;max-width:500px;line-height:1.65}
@@ -195,6 +190,51 @@
     .contact-links a{display:flex;flex-direction:column;gap:4px;padding:17px 20px;background:rgba(255,255,255,.93);border-radius:14px;font-weight:800;overflow-wrap:anywhere;line-height:1.5}
     .contact-links a span{font-size:14px;color:var(--green);font-weight:700}
     .contact-links a:hover{background:#fff;text-decoration:underline;text-underline-offset:3px}
+    /* Continuità visiva con il banner: frammenti di archi e nastri astratti.
+       L'immagine resta puramente decorativa e non occupa spazio nel layout. */
+    .choice,.young-sticky,.adult-action,.area,.network,.role-panel,.related,.contact-box,.topic,.faq{
+      position:relative;isolation:isolate
+    }
+    .choice::after,.young-sticky::after,.adult-action::after,.area::after,.network::after,
+    .role-panel::after,.related::after,.contact-box::after,.topic::after,.faq::after{
+      content:"";position:absolute;inset:0 0 0 auto;width:62%;border-radius:inherit;
+      background-image:url('hero-tutela-minori-aniec.png');background-repeat:no-repeat;
+      background-size:cover;background-position:76% 57%;opacity:.17;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.2) 28%,rgba(0,0,0,.78) 65%,#000 100%);
+      mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.2) 28%,rgba(0,0,0,.78) 65%,#000 100%);
+      z-index:-1;pointer-events:none
+    }
+    /* I due percorsi hanno accenti distinti senza introdurre nuovi colori. */
+    .choice::after{width:74%;background-size:auto 155%;background-position:78% 45%}
+    .youth-choice::after{opacity:.32;filter:brightness(.73)}
+    .adult-choice::after{opacity:.23;background-position:95% 78%}
+    .young-sticky::after{width:67%;opacity:.19;background-size:auto 122%;background-position:88% 55%}
+    .adult-action::after{width:38%;opacity:.11;background-size:165% auto;background-position:85% 70%}
+    .adult-action:nth-child(even)::after{background-position:100% 32%}
+    .area::after{width:56%;opacity:.18;background-size:155% auto;background-position:75% 64%}
+    .area:nth-child(even)::after{background-position:100% 35%;opacity:.16}
+    .network::after{width:58%;opacity:.26;background-position:right center;filter:brightness(.81)}
+    .role-panel::after{background-size:140% auto;background-position:83% 44%;opacity:.16}
+    .role-panel.future::after{background-position:100% 77%;opacity:.19}
+    .related::after{width:60%;opacity:.15;background-size:auto 123%;background-position:80% 75%}
+    .related:nth-child(2)::after{background-position:97% 30%}
+    .related:nth-child(3)::after{background-position:100% 88%}
+    .contact-box::after{width:60%;opacity:.18;background-position:97% 60%}
+    /* Negli approfondimenti la decorazione è più discreta per privilegiare il testo. */
+    .topic::after,.faq::after{width:28%;opacity:.08;background-size:160% auto;background-position:90% 51%}
+    .topic[open]::after,.faq[open]::after{width:44%;opacity:.12;background-size:145% auto}
+    @media(max-width:560px){
+      .choice::after{width:78%}
+      .young-sticky::after,.area::after,.role-panel::after,.related::after{width:66%;opacity:.13}
+      .network::after{width:80%;opacity:.20}
+      .contact-box::after{width:72%;opacity:.13}
+      .topic::after,.faq::after{width:35%;opacity:.065}
+      .topic[open]::after,.faq[open]::after{opacity:.09}
+    }
+    @media(forced-colors:active){
+      .choice::after,.young-sticky::after,.adult-action::after,.area::after,.network::after,
+      .role-panel::after,.related::after,.contact-box::after,.topic::after,.faq::after{display:none}
+    }
     /* Footer master ANIeC */
     .site-footer{position:relative;padding:28px 60px 0;background:#fff;overflow:hidden;border-top:1px solid #eef2f8}
     .site-footer::before{content:"";position:absolute;left:0;right:0;bottom:34px;height:155px;background:url('footer-clean.png') center bottom/cover no-repeat;opacity:.92}
@@ -322,18 +362,17 @@
         </div>
         <div class="help-number">
           <a href="tel:114" aria-label="Chiama 114 Emergenza Infanzia"><strong class="number-114">114</strong></a>
-          <div><b>Emergenza Infanzia</b><p>Per situazioni di disagio grave o pericolo che coinvolgono minori. Gratuito, 24 ore su 24. <a class="text-link" href="https://114.it/">Vai al sito ufficiale</a>.</p></div>
+          <div><b>Emergenza Infanzia</b><p>Per situazioni di disagio grave o pericolo che coinvolgono minori. Gratuito, 24 ore su 24. <a class="text-link" href="https://114.it/" target="_blank" rel="noopener noreferrer" aria-label="Vai al sito ufficiale di 114 Emergenza Infanzia, si apre in una nuova scheda">Vai al sito ufficiale</a>.</p></div>
         </div>
       </aside>
-      <p class="source-line">Informazioni ufficiali: <a href="https://www.interno.gov.it/it/numeri-utili">Ministero dell’Interno</a> · <a href="https://www.famiglia.governo.it/it/politiche-e-attivita/infanzia-e-adolescenza/114-emergenza-infanzia/">Dipartimento per le politiche della famiglia</a>.</p>
+      <p class="source-line">Informazioni ufficiali: <a href="https://www.interno.gov.it/it/numeri-utili" target="_blank" rel="noopener noreferrer">Ministero dell’Interno</a> · <a href="https://www.famiglia.governo.it/it/politiche-e-attivita/infanzia-e-adolescenza/114-emergenza-infanzia/" target="_blank" rel="noopener noreferrer">Dipartimento per le politiche della famiglia</a>.</p>
       <aside class="external-help" aria-labelledby="cri-1520">
         <a class="external-help-number" href="tel:1520" aria-label="Chiama il numero verde 1520 della Croce Rossa Italiana">1520<small>Numero verde</small></a>
         <div>
           <span class="external-help-kicker">Ascolto e orientamento · Servizio esterno</span>
           <h3 id="cri-1520">Croce Rossa Italiana</h3>
-          <p>La Centrale di Risposta Nazionale della CRI è attiva 24 ore su 24 per informazioni e accesso ai suoi servizi, tra cui il supporto psicologico. Consulta modalità e orari del supporto sul sito ufficiale. Non sostituisce i numeri di emergenza.</p>
+          <p>La Centrale di Risposta Nazionale della CRI è attiva 24 ore su 24 per informazioni e accesso ai suoi servizi, tra cui il supporto psicologico. Non sostituisce i numeri di emergenza. Per modalità e orari del supporto: <a class="text-link" href="https://cri.it/1520/" target="_blank" rel="noopener noreferrer" aria-label="Vai al sito ufficiale della Croce Rossa Italiana, si apre in una nuova scheda">Vai al sito ufficiale</a>.</p>
         </div>
-        <a class="external-help-action" href="https://cri.it/1520/" target="_blank" rel="noopener noreferrer">Visita il sito ufficiale <span aria-hidden="true">↗</span><small>Si apre in una nuova scheda</small></a>
       </aside>
     </div>
 
@@ -374,7 +413,7 @@
           <h2 id="ragazzi">Non devi trovare le parole perfette.</h2>
           <p>A volte è difficile spiegare come ci sentiamo. Può succedere di avere paura, di non capire quello che sta accadendo o di pensare che nessuno ci ascolti. I tuoi pensieri e ciò che provi meritano attenzione.</p>
           <div class="young-statement">Non è colpa tua se qualcuno ti fa del male. Chiedere aiuto non significa essere deboli.</div>
-          <p class="micro-note">Se sei in pericolo, chiama il 112. Per situazioni gravi che riguardano bambini o ragazzi puoi rivolgerti al <a href="https://114.it/" class="text-link">114 Emergenza Infanzia</a>.</p>
+          <p class="micro-note">Se sei in pericolo, chiama il 112. Per situazioni gravi che riguardano bambini o ragazzi puoi rivolgerti al <a href="https://114.it/" target="_blank" rel="noopener noreferrer" class="text-link">114 Emergenza Infanzia</a>.</p>
         </div>
         <div class="accordion-grid" aria-label="Situazioni e domande dei ragazzi">
           <details class="topic" name="minori-approfondimenti">
@@ -516,7 +555,7 @@
           <div class="contact-links">
             <a href="mailto:diritti.difesa@aniecaps.it?subject=Richiesta%20di%20informazioni%20-%20Tutela%20minori"><span>Informazioni generali per adulti</span>diritti.difesa@aniecaps.it</a>
             <a href="tel:+393279342883"><span>Recapito associativo</span>+39 327 934 2883</a>
-            <a href="https://114.it/"><span>Servizio pubblico di emergenza per minori</span>114 Emergenza Infanzia</a>
+            <a href="https://114.it/" target="_blank" rel="noopener noreferrer"><span>Servizio pubblico di emergenza per minori</span>114 Emergenza Infanzia</a>
           </div>
         </div>
       </div>
