@@ -1022,6 +1022,185 @@ a.service-link:focus-visible {
     outline: 3px solid var(--green-aniec);
     outline-offset: 4px;
 }
+
+/* ==========================================================
+   AMBITI DI INTERVENTO — intreccio e collegamenti accessibili
+   ========================================================== */
+#servizi .ambiti-heading {
+    text-align: center;
+    margin-bottom: 12px;
+}
+#servizi .ambiti-map {
+    position: relative;
+    isolation: isolate;
+    max-width: 1240px;
+    margin: 0 auto 8px;
+    container-type: inline-size;
+}
+#servizi .ambiti-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
+#servizi .ambito {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    display: flex;
+    align-items: center;
+    gap: clamp(5px, .75cqi, 12px);
+    padding: 3px clamp(4px, .7cqi, 12px);
+    border-radius: 12px;
+    color: #173450;
+    text-decoration: none;
+    text-align: left;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+#servizi .ambito-icon {
+    display: block;
+    flex: 0 0 auto;
+    width: clamp(45px, 5.2cqi, 66px);
+    aspect-ratio: 1;
+    background-image: url('icone-ambiti-aniec.png');
+    background-repeat: no-repeat;
+    background-size: 300% 300%;
+    background-position: var(--ix) var(--iy);
+    transition: transform .24s ease;
+}
+#servizi .ambito-title {
+    min-width: 0;
+    font-size: clamp(14px, 1.65cqi, 21px);
+    font-weight: 750;
+    line-height: 1.18;
+    letter-spacing: -.025em;
+    margin: 0;
+    overflow-wrap: normal;
+}
+#servizi .ambito-long .ambito-title {
+    font-size: clamp(13px, 1.49cqi, 19px);
+}
+#servizi .ambito-pending {
+    cursor: default;
+}
+#servizi .ambito-pending .ambito-status {
+    display: block;
+    font-size: clamp(10px, .98cqi, 12px);
+    font-weight: 500;
+    letter-spacing: .01em;
+    color: #41586c;
+    margin-top: 3px;
+}
+#servizi a.ambito {
+    cursor: pointer;
+    transition: background .24s ease, box-shadow .24s ease;
+}
+#servizi a.ambito:hover {
+    background: rgba(255,255,255,.32);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.75);
+}
+#servizi a.ambito:hover .ambito-icon {
+    transform: translateY(-2px) scale(1.05);
+}
+#servizi a.ambito:focus-visible {
+    outline: 3px solid #00613c;
+    outline-offset: 3px;
+    background: rgba(255,255,255,.55);
+}
+
+/* Su tablet e telefono i nastri diventano pulsanti leggibili,
+   senza ridurre l'intera mappa a un'immagine troppo piccola. */
+@media (max-width: 1050px) {
+    #servizi .ambiti-heading { margin-bottom: 0; }
+    #servizi .ambiti-map {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 20px;
+        max-width: 790px;
+        padding-bottom: 10px;
+    }
+    #servizi .ambiti-art { display: none; }
+    #servizi .ambiti-map::before {
+        content: "";
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(250px, 80%);
+        height: 165px;
+        background: url('ambiti-intreccio-aniec.png') center 46% / 540px auto no-repeat;
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 29%, #000 43%, transparent 76%);
+        mask-image: radial-gradient(ellipse at center, #000 29%, #000 43%, transparent 76%);
+    }
+    #servizi .ambito {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: auto;
+        height: auto;
+        min-height: 76px;
+        gap: 9px;
+        padding: 11px 15px;
+        margin: 0 12px 0 0;
+        border: 1px solid rgba(255,255,255,.94);
+        border-radius: 12px 23px 12px 12px;
+        background: linear-gradient(110deg, var(--light), var(--shade));
+        box-shadow: 0 5px 15px rgba(20,54,86,.12), inset 0 1px 2px rgba(255,255,255,.75);
+    }
+    #servizi .ambito-right {
+        margin: 0 0 0 12px;
+        border-radius: 23px 12px 12px 12px;
+    }
+    #servizi .ambito-icon { width: 55px; }
+    #servizi .ambito-title,
+    #servizi .ambito-long .ambito-title {
+        font-size: 16px;
+        line-height: 1.22;
+    }
+    #servizi .ambito-pending .ambito-status { font-size: 11px; }
+    #servizi .ambito-bottom {
+        grid-column: 1 / -1;
+        justify-self: center;
+        min-width: 240px;
+        margin: 0;
+        border-radius: 12px;
+    }
+    #servizi a.ambito:hover,
+    #servizi a.ambito:focus-visible {
+        background: linear-gradient(110deg, #fff, var(--shade));
+        box-shadow: 0 6px 16px rgba(20,54,86,.15);
+    }
+}
+@media (max-width: 620px) {
+    #servizi .ambiti-map {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        max-width: 420px;
+    }
+    #servizi .ambiti-map::before { height: 146px; }
+    #servizi .ambito {
+        min-height: 73px;
+        margin-right: 17px;
+        padding: 9px 13px;
+    }
+    #servizi .ambito-right {
+        margin-left: 17px;
+        margin-right: 0;
+    }
+    #servizi .ambito-bottom {
+        width: calc(100% - 34px);
+        min-width: 0;
+        margin: 0;
+        border-radius: 12px;
+    }
+    #servizi .ambito-icon { width: 51px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #servizi .ambito, #servizi .ambito-icon { transition: none; }
+    #servizi a.ambito:hover .ambito-icon { transform: none; }
+}
     </style>
 </head>
 
@@ -1168,66 +1347,57 @@ a.service-link:focus-visible {
 </section>
     <main id="servizi" class="services-area">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-14 md:mb-16">
-                <h2 class="text-2xl font-bold text-blue-aniec uppercase tracking-widest">Ambiti di intervento</h2>
+            <div class="ambiti-heading">
+                <h2 class="text-2xl font-bold text-blue-aniec uppercase tracking-widest" id="ambiti-title">Ambiti di intervento</h2>
                 <div class="w-16 h-1 bg-[#006b3f] mx-auto mt-4"></div>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 md:gap-5">
-                <a class="card service-link" href="sovraindebitamento-premium.html">
-                    <svg class="icon-aniec" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-width="1.2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path>
-                    </svg>
-                    <h3 class="card-title">Sovraindebitamento</h3>
+            <div class="ambiti-map" role="group" aria-labelledby="ambiti-title">
+                <img class="ambiti-art" src="ambiti-intreccio-aniec.png" width="1672" height="941" alt="" aria-hidden="true">
+                <a class="ambito ambito-left service-link" href="sovraindebitamento-premium.html"
+                   style="--x:4.5%;--y:22.8%;--w:29%;--h:11.7%;--ix:0%;--iy:0%;--light:#f0f7ff;--shade:#bdd2ee">
+                    <span class="ambito-icon" aria-hidden="true"></span>
+                    <h3 class="ambito-title">Sovraindebitamento</h3>
                 </a>
-
-                <a class="card service-link" href="disabilita-diritti-difesa-aniec-v2.html">
-                    <svg class="icon-aniec" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-width="1.2" d="M12 4v16M6 20h12M8 10h8"></path>
-                    </svg>
-                    <h3 class="card-title">Disabilità</h3>
+                <a class="ambito ambito-right ambito-long service-link" href="violenza-donne-genere.html"
+                   style="--x:67.5%;--y:13.5%;--w:29%;--h:11.6%;--ix:50%;--iy:50%;--light:#fff0f2;--shade:#eac0cf">
+                    <span class="ambito-icon" aria-hidden="true"></span>
+                    <h3 class="ambito-title">Violenza sulle donne<br> e di genere</h3>
                 </a>
-
-                <a class="card service-link" href="terza-eta.html">
-                    <svg class="icon-aniec" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-width="1.2" d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0"></path>
-                    </svg>
-                    <h3 class="card-title">Terza età</h3>
+                <a class="ambito ambito-left service-link" href="disabilita-diritti-difesa-aniec-v2.html"
+                   style="--x:2.3%;--y:39.8%;--w:28.3%;--h:11.6%;--ix:50%;--iy:0%;--light:#eff9f6;--shade:#b7dcd8">
+                    <span class="ambito-icon" aria-hidden="true"></span>
+                    <h3 class="ambito-title">Disabilità</h3>
                 </a>
-
-                <a class="card service-link" href="violenza-donne-genere.html">
-                    <svg class="icon-aniec" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-width="1.2" d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"></path>
-                    </svg>
-                    <h3 class="card-title">Violenza sulle donne<br>Violenza di genere</h3>
+                <a class="ambito ambito-right service-link" href="tutela-minori.html"
+                   style="--x:67.8%;--y:31.1%;--w:28.4%;--h:11.7%;--ix:100%;--iy:50%;--light:#fff0e8;--shade:#efc2b9">
+                    <span class="ambito-icon" aria-hidden="true"></span>
+                    <h3 class="ambito-title">Tutela minori</h3>
                 </a>
-
-                <a class="card service-link" href="tutela-minori.html">
-                    <svg class="icon-aniec" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-width="1.2" d="M8 11a4 4 0 118 0v2h1a2 2 0 012 2v5H5v-5a2 2 0 012-2h1v-2z"></path>
-                    </svg>
-                    <h3 class="card-title">Tutela minori</h3>
+                <a class="ambito ambito-left service-link" href="terza-eta.html"
+                   style="--x:4.2%;--y:56.0%;--w:28.5%;--h:11.6%;--ix:100%;--iy:0%;--light:#f9f2ff;--shade:#dec9ee">
+                    <span class="ambito-icon" aria-hidden="true"></span>
+                    <h3 class="ambito-title">Terza età</h3>
                 </a>
-
-                <a class="card service-link" href="bullismo-cyberbullismo.html">
-                    <svg class="icon-aniec" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-width="1.2" d="M4 5h16v10H7l-3 3V5z"></path>
-                    </svg>
-                    <h3 class="card-title">Bullismo<br>Cyberbullismo</h3>
+                <a class="ambito ambito-right ambito-long service-link" href="giovani-dipendenze-benessere-digitale.html"
+                   style="--x:67.7%;--y:47.9%;--w:29.7%;--h:12.0%;--ix:0%;--iy:100%;--light:#f1f0ff;--shade:#cbc9ec">
+                    <span class="ambito-icon" aria-hidden="true"></span>
+                    <h3 class="ambito-title">Giovani, dipendenze<br> e benessere digitale</h3>
                 </a>
-
-                <div class="card">
-                    <svg class="icon-aniec" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-width="1.2" d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4 0-7 2-7 5v1h14v-1c0-3-3-5-7-5zm7-10v5m2.5-2.5h-5"></path>
-                    </svg>
-                    <h3 class="card-title">Orientamento al lavoro</h3>
+                <div class="ambito ambito-left ambito-long ambito-pending"
+                   style="--x:2.4%;--y:73.0%;--w:28.1%;--h:11.4%;--ix:0%;--iy:50%;--light:#fff6e5;--shade:#e7d4ae">
+                    <span class="ambito-icon" aria-hidden="true"></span>
+                    <h3 class="ambito-title">Orientamento<br> al lavoro<span class="ambito-status">Collegamento in preparazione</span></h3>
                 </div>
-
-                <div class="card">
-                    <svg class="icon-aniec" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-width="1.2" d="M7 11a4 4 0 100-8 4 4 0 000 8zm10 0a4 4 0 100-8 4 4 0 000 8zM3 21a6 6 0 0112 0M9 21a6 6 0 0112 0"></path>
-                    </svg>
-                    <h3 class="card-title">Rete sociale</h3>
+                <a class="ambito ambito-right service-link" href="bullismo-cyberbullismo.html"
+                   style="--x:65.8%;--y:65.2%;--w:30.2%;--h:12.1%;--ix:50%;--iy:100%;--light:#fff8e8;--shade:#efd39c">
+                    <span class="ambito-icon" aria-hidden="true"></span>
+                    <h3 class="ambito-title">Bullismo e<br> cyberbullismo</h3>
+                </a>
+                <div class="ambito ambito-bottom ambito-pending"
+                   style="--x:32.7%;--y:83.4%;--w:34.5%;--h:13.5%;--ix:100%;--iy:100%;--light:#ebfffa;--shade:#b7dfd9">
+                    <span class="ambito-icon" aria-hidden="true"></span>
+                    <h3 class="ambito-title">Rete sociale<span class="ambito-status">Collegamento in preparazione</span></h3>
                 </div>
             </div>
 
